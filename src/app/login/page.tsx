@@ -19,7 +19,7 @@ export default function LoginPage() {
     const pending = isLogin ? loginPending : registerPending;
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+        <div className="min-h-screen flex items-center justify-center bg-background p-4">
             <div className="w-full max-w-sm">
                 <div className="text-center mb-8">
                     <h1 className="text-2xl font-bold tracking-tight">Job Tracker</h1>
@@ -36,8 +36,8 @@ export default function LoginPage() {
                                 onClick={() => setMode('login')}
                                 className={`flex-1 rounded text-sm font-medium py-1.5 transition-colors ${
                                     isLogin
-                                        ? 'bg-white shadow-sm text-gray-900'
-                                        : 'text-gray-500 hover:text-gray-700'
+                                        ? 'bg-background shadow-sm text-foreground'
+                                        : 'text-muted-foreground hover:text-foreground'
                                 }`}
                             >
                                 Sign in
@@ -47,8 +47,8 @@ export default function LoginPage() {
                                 onClick={() => setMode('register')}
                                 className={`flex-1 rounded text-sm font-medium py-1.5 transition-colors ${
                                     !isLogin
-                                        ? 'bg-white shadow-sm text-gray-900'
-                                        : 'text-gray-500 hover:text-gray-700'
+                                        ? 'bg-background shadow-sm text-foreground'
+                                        : 'text-muted-foreground hover:text-foreground'
                                 }`}
                             >
                                 Register

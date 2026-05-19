@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Building2, Users, User, LayoutDashboard } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SignOutButton } from '@/components/sign-out-button';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 interface SidebarProps {
     userEmail: string;
@@ -20,7 +21,7 @@ export function Sidebar({ userEmail }: SidebarProps) {
     const pathname = usePathname();
 
     return (
-        <aside className="flex flex-col w-64 h-screen border-r bg-white fixed left-0 top-0">
+        <aside className="flex flex-col w-64 h-screen border-r bg-background fixed left-0 top-0">
             <div className="px-6 py-5 border-b">
                 <h1 className="text-lg font-semibold tracking-tight">Job Tracker</h1>
             </div>
@@ -33,8 +34,8 @@ export function Sidebar({ userEmail }: SidebarProps) {
                         className={cn(
                             'flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors',
                             pathname.startsWith(href)
-                                ? 'bg-gray-100 text-gray-900'
-                                : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900',
+                                ? 'bg-muted text-foreground'
+                                : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground',
                         )}
                     >
                         <Icon className="h-4 w-4" />
@@ -50,13 +51,14 @@ export function Sidebar({ userEmail }: SidebarProps) {
                     className={cn(
                         'flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors mb-1',
                         pathname.startsWith('/profile')
-                            ? 'bg-gray-100 text-gray-900'
-                            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900',
+                            ? 'bg-muted text-foreground'
+                            : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground',
                     )}
                 >
                     <User className="h-4 w-4" />
                     Profile
                 </Link>
+                <ThemeToggle />
                 <SignOutButton />
             </div>
         </aside>
