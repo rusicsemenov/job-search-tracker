@@ -107,6 +107,7 @@ export default function EditApplicationPage({ params }: PageProps) {
                                     <SelectItem value="offer">Offer</SelectItem>
                                     <SelectItem value="accepted">Accepted</SelectItem>
                                     <SelectItem value="rejected">Rejected</SelectItem>
+                                    <SelectItem value="closed">Closed</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>

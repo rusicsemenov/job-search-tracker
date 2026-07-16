@@ -13,6 +13,7 @@ const APPLICATION_STATUSES: ApplicationStatus[] = [
     'offer',
     'accepted',
     'rejected',
+    'closed',
 ];
 
 export default async function DashboardPage() {

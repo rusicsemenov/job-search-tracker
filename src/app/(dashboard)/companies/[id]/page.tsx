@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { updateApplicationStatus } from '@/app/actions/applications';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { buttonVariants } from '@/components/ui/button';
@@ -23,6 +24,7 @@ import {
     Pencil,
     Phone,
     Send,
+    XCircle,
 } from 'lucide-react';
 
 interface PageProps {
@@ -223,13 +225,33 @@ export default async function CompanyDetailPage({ params }: PageProps) {
                                             </Badge>
                                         </td>
                                         <td className="p-2.5 text-right">
-                                            <Link
-                                                href={`/companies/${id}/applications/${app.id}/edit`}
-                                                className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
-                                            >
-                                                <Pencil className="h-3 w-3" />
-                                                Edit
-                                            </Link>
+                                            <div className="flex items-center justify-end gap-3">
+                                                {app.status !== 'closed' && (
+                                                    <form
+                                                        action={updateApplicationStatus.bind(
+                                                            null,
+                                                            app.id,
+                                                            'closed',
+                                                            id,
+                                                        )}
+                                                    >
+                                                        <button
+                                                            type="submit"
+                                                            className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+                                                        >
+                                                            <XCircle className="h-3 w-3" />
+                                                            Close
+                                                        </button>
+                                                    </form>
+                                                )}
+                                                <Link
+                                                    href={`/companies/${id}/applications/${app.id}/edit`}
+                                                    className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+                                                >
+                                                    <Pencil className="h-3 w-3" />
+                                                    Edit
+                                                </Link>
+                                            </div>
                                         </td>
                                     </tr>
                                 ))}

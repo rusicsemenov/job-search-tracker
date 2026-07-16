@@ -8,7 +8,8 @@ export type ApplicationStatus =
     | 'interview'
     | 'offer'
     | 'accepted'
-    | 'rejected';
+    | 'rejected'
+    | 'closed';
 export type NoticeChannel = 'email' | 'telegram' | 'instagram' | 'phone' | 'other';
 export type NoticeStatus = 'sent' | 'seen' | 'replied' | 'interested' | 'not_interested';
 
@@ -101,6 +102,7 @@ export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
     offer: 'Offer',
     accepted: 'Accepted',
     rejected: 'Rejected',
+    closed: 'Closed',
 };
 
 export const APPLICATION_STATUS_COLOR: Record<ApplicationStatus, string> = {
@@ -111,6 +113,7 @@ export const APPLICATION_STATUS_COLOR: Record<ApplicationStatus, string> = {
     offer: 'bg-green-100 text-green-800 border-green-200',
     accepted: 'bg-emerald-100 text-emerald-800 border-emerald-200',
     rejected: 'bg-red-100 text-red-700 border-red-200',
+    closed: 'bg-gray-100 text-gray-500 border-gray-200',
 };
 
 export const NOTICE_CHANNEL_LABELS: Record<NoticeChannel, string> = {

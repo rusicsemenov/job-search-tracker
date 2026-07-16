@@ -20,6 +20,7 @@ const STATUS_COLORS: Record<ApplicationStatus, string> = {
     offer: '#15803d',
     accepted: '#047857',
     rejected: '#b91c1c',
+    closed: '#6b7280',
 };
 
 interface Props {

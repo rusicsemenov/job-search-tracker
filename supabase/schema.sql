@@ -38,7 +38,7 @@ create table applications (
   job_url text,
   date_sent date,
   status text not null default 'interested'
-    check (status in ('interested', 'applied', 'phone_screen', 'interview', 'offer', 'accepted', 'rejected')),
+    check (status in ('interested', 'applied', 'phone_screen', 'interview', 'offer', 'accepted', 'rejected', 'closed')),
   notes text,
   created_at timestamptz default now() not null
 );

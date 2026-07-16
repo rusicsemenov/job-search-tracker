@@ -3,7 +3,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import type { CompanyType } from '@/lib/types';
+import type { CompanyStatus, CompanyType } from '@/lib/types';
 
 export async function createCompany(_prevState: { error?: string } | null, formData: FormData) {
     const supabase = await createClient();
@@ -74,6 +74,24 @@ export async function updateCompany(_prevState: { error?: string } | null, formD
 
     revalidatePath(`${basePath}/${id}`);
     redirect(`${basePath}/${id}`);
+}
+
+export async function updateCompanyStatus(
+    id: string,
+    status: CompanyStatus,
+    type: CompanyType = 'job',
+) {
+    const supabase = await createClient();
+    const {
+        data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return;
+
+    await supabase.from('companies').update({ status }).eq('id', id).eq('user_id', user.id);
+
+    const basePath = type === 'client' ? '/clients' : '/companies';
+    revalidatePath(basePath);
+    revalidatePath(`${basePath}/${id}`);
 }
 
 export async function deleteCompany(id: string, type: CompanyType = 'job') {

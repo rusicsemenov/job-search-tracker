@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
+import { updateCompanyStatus } from '@/app/actions/companies';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { buttonVariants } from '@/components/ui/button';
-import { Plus, Search, Building2 } from 'lucide-react';
+import { Plus, Search, Building2, Archive, ArchiveRestore } from 'lucide-react';
 import { COMPANY_STATUS_LABELS, COMPANY_STATUS_COLOR, type CompanyStatus } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -95,7 +96,7 @@ export default async function CompaniesPage({ searchParams }: PageProps) {
                         <tbody className="divide-y">
                             {companies?.map((company) => (
                                 <tr key={company.id} className="hover:bg-gray-50 transition-colors">
-                                    <td className="px-4 py-3 font-medium">
+                                    <td className="px-4 py-3 font-medium max-w-xs truncate">
                                         <Link
                                             href={`/companies/${company.id}`}
                                             className="hover:underline"
@@ -123,14 +124,51 @@ export default async function CompaniesPage({ searchParams }: PageProps) {
                                         </Badge>
                                     </td>
                                     <td className="px-4 py-3 text-right">
-                                        <Link
-                                            href={`/companies/${company.id}`}
-                                            className={cn(
-                                                buttonVariants({ variant: 'ghost', size: 'sm' }),
-                                            )}
-                                        >
-                                            View
-                                        </Link>
+                                        <div className="flex items-center justify-end gap-1">
+                                            <form
+                                                action={updateCompanyStatus.bind(
+                                                    null,
+                                                    company.id,
+                                                    company.status === 'archived'
+                                                        ? 'researching'
+                                                        : 'archived',
+                                                    'job',
+                                                )}
+                                            >
+                                                <button
+                                                    type="submit"
+                                                    className={cn(
+                                                        buttonVariants({
+                                                            variant: 'ghost',
+                                                            size: 'sm',
+                                                        }),
+                                                    )}
+                                                >
+                                                    {company.status === 'archived' ? (
+                                                        <>
+                                                            <ArchiveRestore className="h-3.5 w-3.5 mr-1.5" />
+                                                            Unarchive
+                                                        </>
+                                                    ) : (
+                                                        <>
+                                                            <Archive className="h-3.5 w-3.5 mr-1.5" />
+                                                            Archive
+                                                        </>
+                                                    )}
+                                                </button>
+                                            </form>
+                                            <Link
+                                                href={`/companies/${company.id}`}
+                                                className={cn(
+                                                    buttonVariants({
+                                                        variant: 'ghost',
+                                                        size: 'sm',
+                                                    }),
+                                                )}
+                                            >
+                                                View
+                                            </Link>
+                                        </div>
                                     </td>
                                 </tr>
                             ))}
