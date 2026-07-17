@@ -3,16 +3,17 @@ import { createClient } from '@/lib/supabase/server';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { buttonVariants } from '@/components/ui/button';
+import { StatusFilterSelect } from '@/components/status-filter-select';
 import { Plus, Search, Users } from 'lucide-react';
 import { CLIENT_STATUS_LABELS, CLIENT_STATUS_COLOR, type ClientStatus } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 interface PageProps {
-    searchParams: Promise<{ q?: string }>;
+    searchParams: Promise<{ q?: string; status?: string }>;
 }
 
 export default async function ClientsPage({ searchParams }: PageProps) {
-    const { q } = await searchParams;
+    const { q, status } = await searchParams;
     const supabase = await createClient();
     const {
         data: { user },
@@ -29,7 +30,12 @@ export default async function ClientsPage({ searchParams }: PageProps) {
         query = query.ilike('name', `%${q.trim()}%`);
     }
 
+    if (status) {
+        query = query.eq('status', status);
+    }
+
     const { data: clients } = await query;
+    const hasFilters = Boolean(q || status);
 
     return (
         <div className="p-8">
@@ -46,25 +52,32 @@ export default async function ClientsPage({ searchParams }: PageProps) {
                 </Link>
             </div>
 
-            <form className="mb-6">
-                <div className="relative max-w-sm">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                        name="q"
-                        defaultValue={q}
-                        placeholder="Search clients…"
-                        className="pl-9"
-                    />
-                </div>
-            </form>
+            <div className="flex items-center gap-3 mb-6">
+                <form className="flex-1 max-w-sm">
+                    <div className="relative">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input
+                            name="q"
+                            defaultValue={q}
+                            placeholder="Search clients…"
+                            className="pl-9"
+                        />
+                    </div>
+                </form>
+                <StatusFilterSelect
+                    basePath="/clients"
+                    statusLabels={CLIENT_STATUS_LABELS}
+                    value={status}
+                />
+            </div>
 
             {clients?.length === 0 ? (
                 <div className="text-center py-16 text-muted-foreground">
                     <Users className="h-10 w-10 mx-auto mb-3 opacity-30" />
                     <p className="font-medium">
-                        {q ? 'No clients match your search' : 'No clients yet'}
+                        {hasFilters ? 'No clients match your filters' : 'No clients yet'}
                     </p>
-                    {!q && (
+                    {!hasFilters && (
                         <p className="text-sm mt-1">
                             <Link
                                 href="/clients/new"

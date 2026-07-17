@@ -4,16 +4,17 @@ import { updateCompanyStatus } from '@/app/actions/companies';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { buttonVariants } from '@/components/ui/button';
+import { StatusFilterSelect } from '@/components/status-filter-select';
 import { Plus, Search, Building2, Archive, ArchiveRestore } from 'lucide-react';
 import { COMPANY_STATUS_LABELS, COMPANY_STATUS_COLOR, type CompanyStatus } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 interface PageProps {
-    searchParams: Promise<{ q?: string }>;
+    searchParams: Promise<{ q?: string; status?: string }>;
 }
 
 export default async function CompaniesPage({ searchParams }: PageProps) {
-    const { q } = await searchParams;
+    const { q, status } = await searchParams;
     const supabase = await createClient();
     const {
         data: { user },
@@ -30,7 +31,12 @@ export default async function CompaniesPage({ searchParams }: PageProps) {
         query = query.ilike('name', `%${q.trim()}%`);
     }
 
+    if (status) {
+        query = query.eq('status', status);
+    }
+
     const { data: companies } = await query;
+    const hasFilters = Boolean(q || status);
 
     return (
         <div className="p-8">
@@ -47,25 +53,32 @@ export default async function CompaniesPage({ searchParams }: PageProps) {
                 </Link>
             </div>
 
-            <form className="mb-6">
-                <div className="relative max-w-sm">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                        name="q"
-                        defaultValue={q}
-                        placeholder="Search companies…"
-                        className="pl-9"
-                    />
-                </div>
-            </form>
+            <div className="flex items-center gap-3 mb-6">
+                <form className="flex-1 max-w-sm">
+                    <div className="relative">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input
+                            name="q"
+                            defaultValue={q}
+                            placeholder="Search companies…"
+                            className="pl-9"
+                        />
+                    </div>
+                </form>
+                <StatusFilterSelect
+                    basePath="/companies"
+                    statusLabels={COMPANY_STATUS_LABELS}
+                    value={status}
+                />
+            </div>
 
             {companies?.length === 0 ? (
                 <div className="text-center py-16 text-muted-foreground">
                     <Building2 className="h-10 w-10 mx-auto mb-3 opacity-30" />
                     <p className="font-medium">
-                        {q ? 'No companies match your search' : 'No companies yet'}
+                        {hasFilters ? 'No companies match your filters' : 'No companies yet'}
                     </p>
-                    {!q && (
+                    {!hasFilters && (
                         <p className="text-sm mt-1">
                             <Link
                                 href="/companies/new"
