@@ -31,7 +31,7 @@ interface PageProps {
     params: Promise<{ id: string }>;
 }
 
-export default async function CompanyDetailPage({ params }: PageProps) {
+export default async function CompanyDetailPage({ params }: Readonly<PageProps>) {
     const { id } = await params;
     const supabase = await createClient();
     const {
@@ -185,7 +185,7 @@ export default async function CompanyDetailPage({ params }: PageProps) {
                             <tbody className="divide-y">
                                 {applications?.map((app) => (
                                     <tr key={app.id}>
-                                        <td className="py-2.5 font-medium">
+                                        <td className="py-2.5 font-medium max-w-50">
                                             {app.job_url ? (
                                                 <a
                                                     href={app.job_url}
