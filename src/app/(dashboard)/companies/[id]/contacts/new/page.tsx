@@ -46,7 +46,7 @@ export default function NewContactPage({ params }: PageProps) {
                         </div>
 
                         <div className="space-y-1.5">
-                            <Label htmlFor="role">Role / Title</Label>
+                            <Label htmlFor="role">Role</Label>
                             <Input id="role" name="role" placeholder="Engineering Manager" />
                         </div>
 

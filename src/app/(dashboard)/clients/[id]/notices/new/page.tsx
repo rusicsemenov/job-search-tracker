@@ -103,7 +103,7 @@ export default function NewNoticePage({ params }: PageProps) {
 
                         <div className="flex gap-3 pt-2">
                             <Button type="submit" disabled={pending}>
-                                {pending ? 'Saving…' : 'Save notice'}
+                                {pending ? 'Saving…' : 'Save outreach'}
                             </Button>
                             <Link
                                 href={`/clients/${companyId}`}
