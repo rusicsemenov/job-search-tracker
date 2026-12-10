@@ -92,30 +92,36 @@ export function ApplicationsByDayChart({ dates }: Props) {
             </div>
             <ResponsiveContainer width="100%" height={280}>
                 <BarChart data={chartData} margin={{ top: 4, right: 16, left: -8, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
+                    <CartesianGrid
+                        strokeDasharray="3 3"
+                        vertical={false}
+                        stroke="var(--chart-grid)"
+                    />
                     <XAxis
                         dataKey="day"
-                        tick={{ fontSize: 11 }}
+                        tick={{ fontSize: 11, fill: 'var(--muted-foreground)' }}
                         tickLine={false}
                         axisLine={false}
                     />
                     <YAxis
                         allowDecimals={false}
-                        tick={{ fontSize: 12 }}
+                        tick={{ fontSize: 12, fill: 'var(--muted-foreground)' }}
                         tickLine={false}
                         axisLine={false}
                     />
                     <Tooltip
-                        cursor={{ fill: '#f9fafb' }}
+                        cursor={{ fill: 'var(--chart-cursor)' }}
                         contentStyle={{
                             fontSize: 12,
                             borderRadius: 6,
-                            border: '1px solid #e5e7eb',
+                            border: '1px solid var(--border)',
+                            background: 'var(--popover)',
+                            color: 'var(--popover-foreground)',
                         }}
                         formatter={(value) => [value, 'Applications']}
                         labelFormatter={(label) => `Day ${label}`}
                     />
-                    <Bar dataKey="count" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="count" fill="var(--chart-primary)" radius={[4, 4, 0, 0]} />
                 </BarChart>
             </ResponsiveContainer>
         </div>

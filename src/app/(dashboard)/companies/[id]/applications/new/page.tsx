@@ -105,7 +105,7 @@ export default function NewApplicationPage({ params }: PageProps) {
                             />
                         </div>
 
-                        {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
+                        {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
 
                         <div className="flex gap-3 pt-2">
                             <Button type="submit" disabled={pending}>

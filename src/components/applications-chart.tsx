@@ -13,14 +13,14 @@ import {
 import { APPLICATION_STATUS_LABELS, type ApplicationStatus } from '@/lib/types';
 
 const STATUS_COLORS: Record<ApplicationStatus, string> = {
-    interested: '#1d4ed8',
-    applied: '#0369a1',
-    phone_screen: '#b45309',
-    interview: '#c2410c',
-    offer: '#15803d',
-    accepted: '#047857',
-    rejected: '#b91c1c',
-    closed: '#6b7280',
+    interested: '#3b82f6',
+    applied: '#0ea5e9',
+    phone_screen: '#f59e0b',
+    interview: '#f97316',
+    offer: '#22c55e',
+    accepted: '#10b981',
+    rejected: '#ef4444',
+    closed: '#9ca3af',
 };
 
 interface Props {
@@ -37,20 +37,27 @@ export function ApplicationsChart({ data }: Props) {
     return (
         <ResponsiveContainer width="100%" height={280}>
             <BarChart data={chartData} margin={{ top: 4, right: 16, left: -8, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                <XAxis dataKey="name" tick={{ fontSize: 12 }} tickLine={false} axisLine={false} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--chart-grid)" />
+                <XAxis
+                    dataKey="name"
+                    tick={{ fontSize: 12, fill: 'var(--muted-foreground)' }}
+                    tickLine={false}
+                    axisLine={false}
+                />
                 <YAxis
                     allowDecimals={false}
-                    tick={{ fontSize: 12 }}
+                    tick={{ fontSize: 12, fill: 'var(--muted-foreground)' }}
                     tickLine={false}
                     axisLine={false}
                 />
                 <Tooltip
-                    cursor={{ fill: '#f9fafb' }}
+                    cursor={{ fill: 'var(--chart-cursor)' }}
                     contentStyle={{
                         fontSize: 12,
                         borderRadius: 6,
-                        border: '1px solid #e5e7eb',
+                        border: '1px solid var(--border)',
+                        background: 'var(--popover)',
+                        color: 'var(--popover-foreground)',
                     }}
                 />
                 <Bar dataKey="count" radius={[4, 4, 0, 0]}>

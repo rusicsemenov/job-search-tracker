@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { PasswordInput } from '@/components/ui/password-input';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export default function LoginPage() {
     const [mode, setMode] = useState<'login' | 'register'>('login');
@@ -19,7 +20,8 @@ export default function LoginPage() {
     const pending = isLogin ? loginPending : registerPending;
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-background p-4">
+        <div className="relative min-h-screen flex items-center justify-center bg-background p-4">
+            <ThemeToggle className="absolute top-4 right-4" />
             <div className="w-full max-w-sm">
                 <div className="text-center mb-8">
                     <h1 className="text-2xl font-bold tracking-tight">Job Tracker</h1>
@@ -86,7 +88,9 @@ export default function LoginPage() {
                                     autoComplete={isLogin ? 'current-password' : 'new-password'}
                                 />
                             </div>
-                            {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
+                            {state?.error && (
+                                <p className="text-sm text-destructive">{state.error}</p>
+                            )}
                             <Button type="submit" className="w-full" disabled={pending}>
                                 {pending ? 'Loading…' : isLogin ? 'Sign in' : 'Create account'}
                             </Button>

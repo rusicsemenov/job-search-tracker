@@ -90,10 +90,10 @@ export default async function CompaniesPage({ searchParams }: PageProps) {
                     )}
                 </div>
             ) : (
-                <div className="rounded-lg border bg-white overflow-hidden">
+                <div className="rounded-lg border bg-card overflow-hidden">
                     <table className="w-full text-sm">
                         <thead>
-                            <tr className="border-b bg-gray-50">
+                            <tr className="border-b bg-muted/50">
                                 <th className="text-left px-4 py-3 font-medium text-muted-foreground">
                                     Company
                                 </th>
@@ -108,7 +108,10 @@ export default async function CompaniesPage({ searchParams }: PageProps) {
                         </thead>
                         <tbody className="divide-y">
                             {companies?.map((company) => (
-                                <tr key={company.id} className="hover:bg-gray-50 transition-colors">
+                                <tr
+                                    key={company.id}
+                                    className="hover:bg-muted/50 transition-colors"
+                                >
                                     <td className="px-4 py-3 font-medium max-w-xs truncate">
                                         <Link
                                             href={`/companies/${company.id}`}

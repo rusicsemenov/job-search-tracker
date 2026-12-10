@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import { Building2, Users, User, LayoutDashboard } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SignOutButton } from '@/components/sign-out-button';
-import { ThemeToggle } from '@/components/theme-toggle';
 
 interface SidebarProps {
     userEmail: string;
@@ -58,7 +57,6 @@ export function Sidebar({ userEmail }: SidebarProps) {
                     <User className="h-4 w-4" />
                     Profile
                 </Link>
-                <ThemeToggle />
                 <SignOutButton />
             </div>
         </aside>

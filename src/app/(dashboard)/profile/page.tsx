@@ -59,9 +59,9 @@ export default function ProfilePage() {
                             />
                         </div>
 
-                        {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
+                        {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
                         {state?.success && (
-                            <p className="text-sm text-green-600">Password updated successfully.</p>
+                            <p className="text-sm text-success">Password updated successfully.</p>
                         )}
 
                         <Button type="submit" disabled={pending}>
