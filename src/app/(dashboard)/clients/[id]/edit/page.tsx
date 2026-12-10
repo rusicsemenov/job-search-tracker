@@ -133,7 +133,7 @@ export default function EditClientPage({ params }: PageProps) {
                         <div className="space-y-1.5">
                             <Label htmlFor="status">Status</Label>
                             <Select name="status" defaultValue={client.status}>
-                                <SelectTrigger id="status">
+                                <SelectTrigger id="status" className="w-full">
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>

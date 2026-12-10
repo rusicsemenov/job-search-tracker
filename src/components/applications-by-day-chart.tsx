@@ -83,7 +83,7 @@ export function ApplicationsByDayChart({ dates }: Props) {
                             const [y, m] = key.split('-').map(Number);
                             return (
                                 <SelectItem key={key} value={key}>
-                                    {MONTH_NAMES[m - 1]} {y}
+                                    {`${MONTH_NAMES[m - 1]} ${y}`}
                                 </SelectItem>
                             );
                         })}

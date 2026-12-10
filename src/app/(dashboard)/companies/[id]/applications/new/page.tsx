@@ -80,7 +80,7 @@ export default function NewApplicationPage({ params }: PageProps) {
                         <div className="space-y-1.5">
                             <Label htmlFor="status">Status</Label>
                             <Select name="status" defaultValue="applied">
-                                <SelectTrigger id="status">
+                                <SelectTrigger id="status" className="w-full">
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>

@@ -12,7 +12,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     if (!user) redirect('/login');
 
     return (
-        <div className="flex h-screen bg-muted/30">
+        <div className="flex h-screen bg-muted/30 dark:bg-background">
             <Sidebar userEmail={user.email ?? ''} />
             <div className="flex flex-1 flex-col ml-64 min-w-0">
                 <header className="flex h-14 shrink-0 items-center justify-end gap-2 border-b bg-background px-6">

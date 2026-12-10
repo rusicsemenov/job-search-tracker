@@ -57,7 +57,7 @@ export default async function CompanyDetailPage({ params }: Readonly<PageProps>)
     if (!company) notFound();
 
     return (
-        <div className="p-8 max-w-3xl">
+        <div className="p-8 max-w-5xl">
             <Link
                 href="/companies"
                 className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-6"
@@ -143,7 +143,7 @@ export default async function CompanyDetailPage({ params }: Readonly<PageProps>)
 
             {company.notes && (
                 <Card className="mb-6">
-                    <CardContent className="pt-4">
+                    <CardContent>
                         <p className="text-sm text-muted-foreground whitespace-pre-wrap">
                             {company.notes}
                         </p>

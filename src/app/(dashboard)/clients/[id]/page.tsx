@@ -57,7 +57,7 @@ export default async function ClientDetailPage({ params }: PageProps) {
     if (!client) notFound();
 
     return (
-        <div className="p-8 max-w-3xl">
+        <div className="p-8 max-w-5xl">
             <Link
                 href="/clients"
                 className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-6"
@@ -143,7 +143,7 @@ export default async function ClientDetailPage({ params }: PageProps) {
 
             {client.notes && (
                 <Card className="mb-6">
-                    <CardContent className="pt-4">
+                    <CardContent>
                         <p className="text-sm text-muted-foreground whitespace-pre-wrap">
                             {client.notes}
                         </p>
@@ -160,7 +160,7 @@ export default async function ClientDetailPage({ params }: PageProps) {
                         className={cn(buttonVariants({ size: 'sm' }))}
                     >
                         <Plus className="h-3.5 w-3.5 mr-1.5" />
-                        Log notice
+                        Log outreach
                     </Link>
                 </CardHeader>
                 <CardContent>

@@ -43,7 +43,7 @@ export default async function CompaniesPage({ searchParams }: PageProps) {
             <div className="flex items-center justify-between mb-6">
                 <div>
                     <h2 className="text-2xl font-medium">Companies</h2>
-                    <p className="text-sm text-muted-foreground mt-0.5">
+                    <p className="text-sm text-muted-foreground mt-0.5 tabular-nums">
                         {companies?.length ?? 0} {companies?.length === 1 ? 'company' : 'companies'}
                     </p>
                 </div>
@@ -153,6 +153,7 @@ export default async function CompaniesPage({ searchParams }: PageProps) {
                                                             variant: 'ghost',
                                                             size: 'sm',
                                                         }),
+                                                        'text-muted-foreground',
                                                     )}
                                                 >
                                                     {company.status === 'archived' ? (
@@ -168,17 +169,6 @@ export default async function CompaniesPage({ searchParams }: PageProps) {
                                                     )}
                                                 </button>
                                             </form>
-                                            <Link
-                                                href={`/companies/${company.id}`}
-                                                className={cn(
-                                                    buttonVariants({
-                                                        variant: 'ghost',
-                                                        size: 'sm',
-                                                    }),
-                                                )}
-                                            >
-                                                View
-                                            </Link>
                                         </div>
                                     </td>
                                 </tr>

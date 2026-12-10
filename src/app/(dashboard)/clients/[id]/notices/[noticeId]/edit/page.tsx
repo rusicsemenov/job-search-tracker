@@ -78,7 +78,7 @@ export default function EditNoticePage({ params }: PageProps) {
                         <div className="space-y-1.5">
                             <Label htmlFor="channel">Channel</Label>
                             <Select name="channel" defaultValue={notice.channel}>
-                                <SelectTrigger id="channel">
+                                <SelectTrigger id="channel" className="w-full">
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -94,7 +94,7 @@ export default function EditNoticePage({ params }: PageProps) {
                         <div className="space-y-1.5">
                             <Label htmlFor="status">Status</Label>
                             <Select name="status" defaultValue={notice.status}>
-                                <SelectTrigger id="status">
+                                <SelectTrigger id="status" className="w-full">
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>

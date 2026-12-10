@@ -42,7 +42,7 @@ export default async function ClientsPage({ searchParams }: PageProps) {
             <div className="flex items-center justify-between mb-6">
                 <div>
                     <h2 className="text-2xl font-medium">Clients</h2>
-                    <p className="text-sm text-muted-foreground mt-0.5">
+                    <p className="text-sm text-muted-foreground mt-0.5 tabular-nums">
                         {clients?.length ?? 0} {clients?.length === 1 ? 'client' : 'clients'}
                     </p>
                 </div>
@@ -97,7 +97,6 @@ export default async function ClientsPage({ searchParams }: PageProps) {
                                 <th className="text-left px-4 py-3 font-medium text-muted-foreground">
                                     Status
                                 </th>
-                                <th className="px-4 py-3" />
                             </tr>
                         </thead>
                         <tbody className="divide-y">
@@ -127,16 +126,6 @@ export default async function ClientsPage({ searchParams }: PageProps) {
                                         >
                                             {CLIENT_STATUS_LABELS[client.status as ClientStatus]}
                                         </Badge>
-                                    </td>
-                                    <td className="px-4 py-3 text-right">
-                                        <Link
-                                            href={`/clients/${client.id}`}
-                                            className={cn(
-                                                buttonVariants({ variant: 'ghost', size: 'sm' }),
-                                            )}
-                                        >
-                                            View
-                                        </Link>
                                     </td>
                                 </tr>
                             ))}
