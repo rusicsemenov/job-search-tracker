@@ -19,6 +19,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { COMPANY_STATUS_LABELS } from '@/lib/types';
 import type { Company } from '@/lib/types';
 
 interface PageProps {
@@ -137,11 +138,11 @@ export default function EditCompanyPage({ params }: PageProps) {
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="researching">Researching</SelectItem>
-                                    <SelectItem value="actively_applying">
-                                        Actively applying
-                                    </SelectItem>
-                                    <SelectItem value="archived">Archived</SelectItem>
+                                    {Object.entries(COMPANY_STATUS_LABELS).map(([value, label]) => (
+                                        <SelectItem key={value} value={value}>
+                                            {label}
+                                        </SelectItem>
+                                    ))}
                                 </SelectContent>
                             </Select>
                         </div>

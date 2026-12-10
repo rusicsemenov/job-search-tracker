@@ -1,16 +1,9 @@
-import { APPLICATION_STATUS_LABELS, type ApplicationStatus } from '@/lib/types';
+import {
+    APPLICATION_STATUS_DOT,
+    APPLICATION_STATUS_LABELS,
+    type ApplicationStatus,
+} from '@/lib/types';
 import { cn } from '@/lib/utils';
-
-const STATUS_DOT: Record<ApplicationStatus, string> = {
-    interested: 'bg-blue-500',
-    applied: 'bg-sky-500',
-    phone_screen: 'bg-amber-500',
-    interview: 'bg-orange-500',
-    offer: 'bg-green-500',
-    accepted: 'bg-emerald-500',
-    rejected: 'bg-red-500',
-    closed: 'bg-gray-400',
-};
 
 interface Props {
     data: { status: ApplicationStatus; count: number }[];
@@ -25,7 +18,12 @@ export function ApplicationsByStatus({ data }: Props) {
                 <li key={status} className="space-y-1.5">
                     <div className="flex items-center justify-between text-sm">
                         <span className="flex items-center gap-2">
-                            <span className={cn('h-2 w-2 rounded-full', STATUS_DOT[status])} />
+                            <span
+                                className={cn(
+                                    'h-2 w-2 rounded-full',
+                                    APPLICATION_STATUS_DOT[status],
+                                )}
+                            />
                             {APPLICATION_STATUS_LABELS[status]}
                         </span>
                         <span

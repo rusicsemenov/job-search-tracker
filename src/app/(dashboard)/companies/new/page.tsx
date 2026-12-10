@@ -17,6 +17,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { COMPANY_STATUS_LABELS } from '@/lib/types';
 
 export default function NewCompanyPage() {
     const [state, action, pending] = useActionState(createCompany, null);
@@ -95,11 +96,11 @@ export default function NewCompanyPage() {
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="researching">Researching</SelectItem>
-                                    <SelectItem value="actively_applying">
-                                        Actively applying
-                                    </SelectItem>
-                                    <SelectItem value="archived">Archived</SelectItem>
+                                    {Object.entries(COMPANY_STATUS_LABELS).map(([value, label]) => (
+                                        <SelectItem key={value} value={value}>
+                                            {label}
+                                        </SelectItem>
+                                    ))}
                                 </SelectContent>
                             </Select>
                         </div>

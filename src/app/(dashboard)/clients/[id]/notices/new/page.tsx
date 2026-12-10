@@ -18,6 +18,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { NOTICE_CHANNEL_LABELS, NOTICE_STATUS_LABELS } from '@/lib/types';
 
 interface PageProps {
     params: Promise<{ id: string }>;
@@ -64,11 +65,11 @@ export default function NewNoticePage({ params }: PageProps) {
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="email">Email</SelectItem>
-                                    <SelectItem value="telegram">Telegram</SelectItem>
-                                    <SelectItem value="instagram">Instagram</SelectItem>
-                                    <SelectItem value="phone">Phone</SelectItem>
-                                    <SelectItem value="other">Other</SelectItem>
+                                    {Object.entries(NOTICE_CHANNEL_LABELS).map(([value, label]) => (
+                                        <SelectItem key={value} value={value}>
+                                            {label}
+                                        </SelectItem>
+                                    ))}
                                 </SelectContent>
                             </Select>
                         </div>
@@ -80,11 +81,11 @@ export default function NewNoticePage({ params }: PageProps) {
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="sent">Sent</SelectItem>
-                                    <SelectItem value="seen">Seen</SelectItem>
-                                    <SelectItem value="replied">Replied</SelectItem>
-                                    <SelectItem value="interested">Interested</SelectItem>
-                                    <SelectItem value="not_interested">Not interested</SelectItem>
+                                    {Object.entries(NOTICE_STATUS_LABELS).map(([value, label]) => (
+                                        <SelectItem key={value} value={value}>
+                                            {label}
+                                        </SelectItem>
+                                    ))}
                                 </SelectContent>
                             </Select>
                         </div>

@@ -19,6 +19,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { APPLICATION_STATUS_LABELS } from '@/lib/types';
 import type { Application } from '@/lib/types';
 
 interface PageProps {
@@ -100,14 +101,13 @@ export default function EditApplicationPage({ params }: PageProps) {
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="interested">Interested</SelectItem>
-                                    <SelectItem value="applied">Applied</SelectItem>
-                                    <SelectItem value="phone_screen">Phone screen</SelectItem>
-                                    <SelectItem value="interview">Interview</SelectItem>
-                                    <SelectItem value="offer">Offer</SelectItem>
-                                    <SelectItem value="accepted">Accepted</SelectItem>
-                                    <SelectItem value="rejected">Rejected</SelectItem>
-                                    <SelectItem value="closed">Closed</SelectItem>
+                                    {Object.entries(APPLICATION_STATUS_LABELS).map(
+                                        ([value, label]) => (
+                                            <SelectItem key={value} value={value}>
+                                                {label}
+                                            </SelectItem>
+                                        ),
+                                    )}
                                 </SelectContent>
                             </Select>
                         </div>
