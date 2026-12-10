@@ -20,36 +20,63 @@ A multi-user job search CRM. Each user sees only their own data.
 src/
   proxy.ts                              auth protection (Next.js 16 middleware)
   lib/
-    types.ts                            TypeScript types + status label maps
-    utils.ts                            cn() helper
+    types.ts                            TypeScript types, status label maps, status colors (tones)
+    utils.ts                            cn(), formatDate(), displayUrl()
     supabase/
       client.ts                         browser Supabase client
       server.ts                         server Supabase client (cookies)
   components/
-    sidebar.tsx                         nav sidebar with sign-out
+    sidebar.tsx                         nav sidebar with profile + sign-out
     sign-out-button.tsx                 client component for logout form
+    theme-provider.tsx                  next-themes provider (sets data-theme on <html>)
+    theme-toggle.tsx                    Light / System / Dark switch (header + login page)
+    status-filter-select.tsx            status filter for the companies / clients lists
+    applications-by-day-chart.tsx       dashboard bar chart of applications per day, by month
+    applications-by-status.tsx          dashboard ranked list of applications per status
+    ui/                                 shadcn/ui primitives (button, card, select, …)
   app/
+    globals.css                         Tailwind + light/dark theme tokens
     actions/
-      auth.ts                           login / register / logout
-      companies.ts                      create / update / delete company
+      auth.ts                           login / register / logout / change password
+      companies.ts                      create / update / update status / delete company or client
       contacts.ts                       create / delete contact
-      applications.ts                   create / update status / delete application
-    login/page.tsx                      register + sign-in page
+      applications.ts                   create / update / update status / delete application
+      notices.ts                        create / update / delete client outreach
+    login/page.tsx                      sign-in + create account page
     (dashboard)/
-      layout.tsx                        sidebar layout, auth guard
-      companies/page.tsx                company list with search
+      layout.tsx                        sidebar + header (theme switch), auth guard
+      dashboard/page.tsx                stats, applications by day and by status
+      companies/page.tsx                company list with search + status filter
       companies/new/page.tsx            add company form
-      companies/[id]/page.tsx           company detail: contacts + applications
+      companies/[id]/page.tsx           company detail: applications + contacts
       companies/[id]/edit/page.tsx      edit company form
       companies/[id]/contacts/new/      add contact form
       companies/[id]/applications/new/  log application form
+      companies/[id]/applications/[appId]/edit/  edit application form
+      clients/page.tsx                  client list with search + status filter
+      clients/new/page.tsx              add client form
+      clients/[id]/page.tsx             client detail: outreach + contacts
+      clients/[id]/edit/page.tsx        edit client form
+      clients/[id]/contacts/new/        add contact form
+      clients/[id]/notices/new/         log outreach form
+      clients/[id]/notices/[noticeId]/edit/  edit outreach form
+      profile/page.tsx                  change password
 
 supabase/
   schema.sql                            full DB schema + RLS policies
+  migration_clients.sql                 clients (companies.type) + notices table
+  migration_closed_status.sql           'closed' application status
 
 docs/
   init.md                               this file
 ```
+
+### UI conventions
+
+- **Theme.** Colors come from the tokens in `globals.css` (`bg-background`, `bg-card`, `text-muted-foreground`, `text-destructive`, `text-success`, `--chart-*`), never raw `bg-white` / `gray-*` / hex. The `dark:` variant is bound to `data-theme="dark"`, which `next-themes` sets from the switch in the header.
+- **Statuses.** Labels and colors live only in `lib/types.ts`. Each status maps to a tone (`*_STATUS_TONE`); badge classes (`*_STATUS_COLOR`) and dashboard dots (`APPLICATION_STATUS_DOT`) derive from it. Form selects render their options from the `*_LABELS` maps.
+- **Formatting.** Dates go through `formatDate()` ("3 Mar 2026"), websites through `displayUrl()`. Numbers use `tabular-nums`.
+- **Copy.** Sentence case for titles, buttons and labels; no trailing periods on short strings.
 
 ### Data model
 
@@ -61,7 +88,11 @@ applications  id, user_id, company_id, job_title, job_url, date_sent, status, no
 
 Company status values: `researching` | `actively_applying` | `archived`
 
-Application status values: `interested` | `applied` | `phone_screen` | `interview` | `offer` | `accepted` | `rejected`
+Client status values (`companies.type = 'client'`): `prospecting` | `contacted` | `interested` | `closed` | `archived`
+
+Application status values: `interested` | `applied` | `phone_screen` | `interview` | `offer` | `accepted` | `rejected` | `closed`
+
+Outreach (`notices`) channel values: `email` | `telegram` | `instagram` | `phone` | `other`; status values: `sent` | `seen` | `replied` | `interested` | `not_interested`
 
 Row Level Security is enabled on all tables — users can only read/write their own rows.
 
