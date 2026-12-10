@@ -5,12 +5,21 @@ import { login, register } from '@/app/actions/auth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { PasswordInput } from '@/components/ui/password-input';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { ArrowRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+const STAGES = ['Interested', 'Applied', 'Interview', 'Offer'];
+
+const MODES = [
+    { value: 'login', label: 'Sign in' },
+    { value: 'register', label: 'Create account' },
+] as const;
 
 export default function LoginPage() {
-    const [mode, setMode] = useState<'login' | 'register'>('login');
+    const [mode, setMode] = useState<(typeof MODES)[number]['value']>('login');
     const [loginState, loginAction, loginPending] = useActionState(login, null);
     const [registerState, registerAction, registerPending] = useActionState(register, null);
 
@@ -24,46 +33,48 @@ export default function LoginPage() {
             <ThemeToggle className="absolute top-4 right-4" />
             <div className="w-full max-w-sm">
                 <div className="text-center mb-8">
-                    <h1 className="text-2xl font-bold tracking-tight">Job Tracker</h1>
-                    <p className="text-sm text-muted-foreground mt-1">
-                        Your personal job search CRM
+                    <h1 className="text-2xl font-medium">Job Tracker</h1>
+                    <p
+                        className="mt-2 flex items-center justify-center gap-1.5 text-sm text-muted-foreground"
+                        aria-label="Interested, applied, interview, offer"
+                    >
+                        {STAGES.map((stage, i) => (
+                            <span key={stage} className="flex items-center gap-1.5" aria-hidden>
+                                {i > 0 && <ArrowRight className="h-3 w-3 opacity-60" />}
+                                {stage}
+                            </span>
+                        ))}
                     </p>
                 </div>
 
                 <Card>
-                    <CardHeader className="pb-4">
-                        <div className="flex rounded-md border p-1 gap-1">
-                            <button
-                                type="button"
-                                onClick={() => setMode('login')}
-                                className={`flex-1 rounded text-sm font-medium py-1.5 transition-colors ${
-                                    isLogin
-                                        ? 'bg-background shadow-sm text-foreground'
-                                        : 'text-muted-foreground hover:text-foreground'
-                                }`}
-                            >
-                                Sign in
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => setMode('register')}
-                                className={`flex-1 rounded text-sm font-medium py-1.5 transition-colors ${
-                                    !isLogin
-                                        ? 'bg-background shadow-sm text-foreground'
-                                        : 'text-muted-foreground hover:text-foreground'
-                                }`}
-                            >
-                                Register
-                            </button>
+                    <CardHeader className="pb-2">
+                        <div
+                            role="tablist"
+                            aria-label="Account"
+                            className="flex gap-1 rounded-lg bg-muted/60 p-1"
+                        >
+                            {MODES.map(({ value, label }) => {
+                                const active = mode === value;
+                                return (
+                                    <button
+                                        key={value}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={active}
+                                        onClick={() => setMode(value)}
+                                        className={cn(
+                                            'flex-1 rounded py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
+                                            active
+                                                ? 'bg-card text-foreground shadow-sm ring-1 ring-foreground/10'
+                                                : 'text-muted-foreground hover:text-foreground',
+                                        )}
+                                    >
+                                        {label}
+                                    </button>
+                                );
+                            })}
                         </div>
-                        <CardTitle className="text-base mt-3">
-                            {isLogin ? 'Welcome back' : 'Create an account'}
-                        </CardTitle>
-                        <CardDescription>
-                            {isLogin
-                                ? 'Sign in to your job tracker'
-                                : 'Start tracking your job search'}
-                        </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <form action={action} className="space-y-4">
@@ -92,7 +103,13 @@ export default function LoginPage() {
                                 <p className="text-sm text-destructive">{state.error}</p>
                             )}
                             <Button type="submit" className="w-full" disabled={pending}>
-                                {pending ? 'Loading…' : isLogin ? 'Sign in' : 'Create account'}
+                                {pending
+                                    ? isLogin
+                                        ? 'Signing in…'
+                                        : 'Creating account…'
+                                    : isLogin
+                                      ? 'Sign in'
+                                      : 'Create account'}
                             </Button>
                         </form>
                     </CardContent>
