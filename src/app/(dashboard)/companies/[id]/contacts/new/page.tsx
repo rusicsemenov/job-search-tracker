@@ -33,7 +33,7 @@ export default function NewContactPage({ params }: PageProps) {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Add Contact</CardTitle>
+                    <CardTitle>Add contact</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form action={action} className="space-y-4">

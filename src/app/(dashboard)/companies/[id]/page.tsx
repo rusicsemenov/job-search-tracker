@@ -13,7 +13,7 @@ import {
     type CompanyStatus,
     type ApplicationStatus,
 } from '@/lib/types';
-import { cn } from '@/lib/utils';
+import { cn, displayUrl, formatDate } from '@/lib/utils';
 import {
     ArrowLeft,
     Plus,
@@ -69,7 +69,7 @@ export default async function CompanyDetailPage({ params }: Readonly<PageProps>)
             {/* Company header */}
             <div className="flex items-start justify-between mb-6">
                 <div>
-                    <h2 className="text-2xl font-semibold">{company.name}</h2>
+                    <h2 className="text-2xl font-medium">{company.name}</h2>
                     <div className="flex items-center gap-3 mt-2 flex-wrap">
                         <Badge className={COMPANY_STATUS_COLOR[company.status as CompanyStatus]}>
                             {COMPANY_STATUS_LABELS[company.status as CompanyStatus]}
@@ -88,7 +88,7 @@ export default async function CompanyDetailPage({ params }: Readonly<PageProps>)
                                 className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
                             >
                                 <Globe className="h-3.5 w-3.5" />
-                                {company.website.replace(/^https?:\/\//, '')}
+                                {displayUrl(company.website)}
                             </a>
                         )}
                         {company.telegram && (
@@ -165,18 +165,18 @@ export default async function CompanyDetailPage({ params }: Readonly<PageProps>)
                 </CardHeader>
                 <CardContent>
                     {applications?.length === 0 ? (
-                        <p className="text-sm text-muted-foreground py-2">No applications yet.</p>
+                        <p className="text-sm text-muted-foreground py-2">No applications yet</p>
                     ) : (
                         <table className="w-full text-sm">
                             <thead>
                                 <tr className="border-b">
-                                    <th className="text-left py-2 font-medium text-muted-foreground">
+                                    <th className="py-2 pr-4 text-left font-medium text-muted-foreground">
                                         Job title
                                     </th>
-                                    <th className="text-left py-2 font-medium text-muted-foreground">
+                                    <th className="py-2 pr-4 text-left font-medium text-muted-foreground">
                                         Date applied
                                     </th>
-                                    <th className="text-left py-2 font-medium text-muted-foreground">
+                                    <th className="py-2 pr-4 text-left font-medium text-muted-foreground">
                                         Status
                                     </th>
                                     <th className="py-2" />
@@ -185,7 +185,7 @@ export default async function CompanyDetailPage({ params }: Readonly<PageProps>)
                             <tbody className="divide-y">
                                 {applications?.map((app) => (
                                     <tr key={app.id}>
-                                        <td className="py-2.5 font-medium max-w-50">
+                                        <td className="py-2.5 pr-4 font-medium max-w-50">
                                             {app.job_url ? (
                                                 <a
                                                     href={app.job_url}
@@ -204,12 +204,10 @@ export default async function CompanyDetailPage({ params }: Readonly<PageProps>)
                                                 </p>
                                             )}
                                         </td>
-                                        <td className="p-2.5 text-muted-foreground">
-                                            {app.date_sent
-                                                ? new Date(app.date_sent).toLocaleDateString()
-                                                : '—'}
+                                        <td className="py-2.5 pr-4 text-muted-foreground tabular-nums">
+                                            {formatDate(app.date_sent)}
                                         </td>
-                                        <td className="p-2.5">
+                                        <td className="py-2.5 pr-4">
                                             <Badge
                                                 className={
                                                     APPLICATION_STATUS_COLOR[
@@ -224,7 +222,7 @@ export default async function CompanyDetailPage({ params }: Readonly<PageProps>)
                                                 }
                                             </Badge>
                                         </td>
-                                        <td className="p-2.5 text-right">
+                                        <td className="py-2.5 text-right">
                                             <div className="flex items-center justify-end gap-3">
                                                 {app.status !== 'closed' && (
                                                     <form
@@ -275,7 +273,7 @@ export default async function CompanyDetailPage({ params }: Readonly<PageProps>)
                 </CardHeader>
                 <CardContent>
                     {contacts?.length === 0 ? (
-                        <p className="text-sm text-muted-foreground py-2">No contacts yet.</p>
+                        <p className="text-sm text-muted-foreground py-2">No contacts yet</p>
                     ) : (
                         <div className="divide-y">
                             {contacts?.map((contact) => (

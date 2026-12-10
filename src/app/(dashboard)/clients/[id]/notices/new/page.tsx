@@ -41,7 +41,7 @@ export default function NewNoticePage({ params }: PageProps) {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Log Outreach</CardTitle>
+                    <CardTitle>Log outreach</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form action={action} className="space-y-4">
@@ -84,7 +84,7 @@ export default function NewNoticePage({ params }: PageProps) {
                                     <SelectItem value="seen">Seen</SelectItem>
                                     <SelectItem value="replied">Replied</SelectItem>
                                     <SelectItem value="interested">Interested</SelectItem>
-                                    <SelectItem value="not_interested">Not Interested</SelectItem>
+                                    <SelectItem value="not_interested">Not interested</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>

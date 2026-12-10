@@ -7,7 +7,7 @@ import { buttonVariants } from '@/components/ui/button';
 import { StatusFilterSelect } from '@/components/status-filter-select';
 import { Plus, Search, Building2, Archive, ArchiveRestore } from 'lucide-react';
 import { COMPANY_STATUS_LABELS, COMPANY_STATUS_COLOR, type CompanyStatus } from '@/lib/types';
-import { cn } from '@/lib/utils';
+import { cn, displayUrl } from '@/lib/utils';
 
 interface PageProps {
     searchParams: Promise<{ q?: string; status?: string }>;
@@ -42,14 +42,14 @@ export default async function CompaniesPage({ searchParams }: PageProps) {
         <div className="p-8">
             <div className="flex items-center justify-between mb-6">
                 <div>
-                    <h2 className="text-2xl font-semibold">Companies</h2>
+                    <h2 className="text-2xl font-medium">Companies</h2>
                     <p className="text-sm text-muted-foreground mt-0.5">
                         {companies?.length ?? 0} {companies?.length === 1 ? 'company' : 'companies'}
                     </p>
                 </div>
                 <Link href="/companies/new" className={cn(buttonVariants())}>
                     <Plus className="h-4 w-4 mr-2" />
-                    Add Company
+                    Add company
                 </Link>
             </div>
 
@@ -57,12 +57,7 @@ export default async function CompaniesPage({ searchParams }: PageProps) {
                 <form className="flex-1 max-w-sm">
                     <div className="relative">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <Input
-                            name="q"
-                            defaultValue={q}
-                            placeholder="Search companies…"
-                            className="pl-9"
-                        />
+                        <Input name="q" defaultValue={q} placeholder="Search" className="pl-9" />
                     </div>
                 </form>
                 <StatusFilterSelect
@@ -110,7 +105,7 @@ export default async function CompaniesPage({ searchParams }: PageProps) {
                             {companies?.map((company) => (
                                 <tr
                                     key={company.id}
-                                    className="hover:bg-muted/50 transition-colors"
+                                    className="transition-colors hover:bg-muted/30"
                                 >
                                     <td className="px-4 py-3 font-medium max-w-xs truncate">
                                         <Link
@@ -121,7 +116,7 @@ export default async function CompaniesPage({ searchParams }: PageProps) {
                                         </Link>
                                         {company.website && (
                                             <span className="ml-2 text-xs text-muted-foreground">
-                                                {company.website}
+                                                {displayUrl(company.website)}
                                             </span>
                                         )}
                                     </td>

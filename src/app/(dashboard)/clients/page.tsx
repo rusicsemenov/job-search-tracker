@@ -6,7 +6,7 @@ import { buttonVariants } from '@/components/ui/button';
 import { StatusFilterSelect } from '@/components/status-filter-select';
 import { Plus, Search, Users } from 'lucide-react';
 import { CLIENT_STATUS_LABELS, CLIENT_STATUS_COLOR, type ClientStatus } from '@/lib/types';
-import { cn } from '@/lib/utils';
+import { cn, displayUrl } from '@/lib/utils';
 
 interface PageProps {
     searchParams: Promise<{ q?: string; status?: string }>;
@@ -41,14 +41,14 @@ export default async function ClientsPage({ searchParams }: PageProps) {
         <div className="p-8">
             <div className="flex items-center justify-between mb-6">
                 <div>
-                    <h2 className="text-2xl font-semibold">Clients</h2>
+                    <h2 className="text-2xl font-medium">Clients</h2>
                     <p className="text-sm text-muted-foreground mt-0.5">
                         {clients?.length ?? 0} {clients?.length === 1 ? 'client' : 'clients'}
                     </p>
                 </div>
                 <Link href="/clients/new" className={cn(buttonVariants())}>
                     <Plus className="h-4 w-4 mr-2" />
-                    Add Client
+                    Add client
                 </Link>
             </div>
 
@@ -56,12 +56,7 @@ export default async function ClientsPage({ searchParams }: PageProps) {
                 <form className="flex-1 max-w-sm">
                     <div className="relative">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <Input
-                            name="q"
-                            defaultValue={q}
-                            placeholder="Search clients…"
-                            className="pl-9"
-                        />
+                        <Input name="q" defaultValue={q} placeholder="Search" className="pl-9" />
                     </div>
                 </form>
                 <StatusFilterSelect
@@ -107,7 +102,7 @@ export default async function ClientsPage({ searchParams }: PageProps) {
                         </thead>
                         <tbody className="divide-y">
                             {clients?.map((client) => (
-                                <tr key={client.id} className="hover:bg-muted/50 transition-colors">
+                                <tr key={client.id} className="transition-colors hover:bg-muted/30">
                                     <td className="px-4 py-3 font-medium">
                                         <Link
                                             href={`/clients/${client.id}`}
@@ -117,7 +112,7 @@ export default async function ClientsPage({ searchParams }: PageProps) {
                                         </Link>
                                         {client.website && (
                                             <span className="ml-2 text-xs text-muted-foreground">
-                                                {client.website}
+                                                {displayUrl(client.website)}
                                             </span>
                                         )}
                                     </td>

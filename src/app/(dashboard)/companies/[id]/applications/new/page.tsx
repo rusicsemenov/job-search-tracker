@@ -41,7 +41,7 @@ export default function NewApplicationPage({ params }: PageProps) {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Log Application</CardTitle>
+                    <CardTitle>Log application</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form action={action} className="space-y-4">
@@ -86,7 +86,7 @@ export default function NewApplicationPage({ params }: PageProps) {
                                 <SelectContent>
                                     <SelectItem value="interested">Interested</SelectItem>
                                     <SelectItem value="applied">Applied</SelectItem>
-                                    <SelectItem value="phone_screen">Phone Screen</SelectItem>
+                                    <SelectItem value="phone_screen">Phone screen</SelectItem>
                                     <SelectItem value="interview">Interview</SelectItem>
                                     <SelectItem value="offer">Offer</SelectItem>
                                     <SelectItem value="accepted">Accepted</SelectItem>

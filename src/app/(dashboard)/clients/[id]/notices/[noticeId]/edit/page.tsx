@@ -58,7 +58,7 @@ export default function EditNoticePage({ params }: PageProps) {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Edit Outreach</CardTitle>
+                    <CardTitle>Edit outreach</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form action={action} className="space-y-4">
@@ -102,7 +102,7 @@ export default function EditNoticePage({ params }: PageProps) {
                                     <SelectItem value="seen">Seen</SelectItem>
                                     <SelectItem value="replied">Replied</SelectItem>
                                     <SelectItem value="interested">Interested</SelectItem>
-                                    <SelectItem value="not_interested">Not Interested</SelectItem>
+                                    <SelectItem value="not_interested">Not interested</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>

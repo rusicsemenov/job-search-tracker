@@ -14,7 +14,7 @@ import {
     type NoticeChannel,
     type NoticeStatus,
 } from '@/lib/types';
-import { cn } from '@/lib/utils';
+import { cn, displayUrl, formatDate } from '@/lib/utils';
 import {
     ArrowLeft,
     Plus,
@@ -69,7 +69,7 @@ export default async function ClientDetailPage({ params }: PageProps) {
             {/* Client header */}
             <div className="flex items-start justify-between mb-6">
                 <div>
-                    <h2 className="text-2xl font-semibold">{client.name}</h2>
+                    <h2 className="text-2xl font-medium">{client.name}</h2>
                     <div className="flex items-center gap-3 mt-2 flex-wrap">
                         <Badge className={CLIENT_STATUS_COLOR[client.status as ClientStatus]}>
                             {CLIENT_STATUS_LABELS[client.status as ClientStatus]}
@@ -88,7 +88,7 @@ export default async function ClientDetailPage({ params }: PageProps) {
                                 className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
                             >
                                 <Globe className="h-3.5 w-3.5" />
-                                {client.website.replace(/^https?:\/\//, '')}
+                                {displayUrl(client.website)}
                             </a>
                         )}
                         {client.telegram && (
@@ -165,18 +165,18 @@ export default async function ClientDetailPage({ params }: PageProps) {
                 </CardHeader>
                 <CardContent>
                     {notices?.length === 0 ? (
-                        <p className="text-sm text-muted-foreground py-2">No outreach yet.</p>
+                        <p className="text-sm text-muted-foreground py-2">No outreach yet</p>
                     ) : (
                         <table className="w-full text-sm">
                             <thead>
                                 <tr className="border-b">
-                                    <th className="text-left py-2 font-medium text-muted-foreground">
+                                    <th className="py-2 pr-4 text-left font-medium text-muted-foreground">
                                         Date
                                     </th>
-                                    <th className="text-left py-2 font-medium text-muted-foreground">
+                                    <th className="py-2 pr-4 text-left font-medium text-muted-foreground">
                                         Channel
                                     </th>
-                                    <th className="text-left py-2 font-medium text-muted-foreground">
+                                    <th className="py-2 pr-4 text-left font-medium text-muted-foreground">
                                         Status
                                     </th>
                                     <th className="py-2" />
@@ -185,12 +185,10 @@ export default async function ClientDetailPage({ params }: PageProps) {
                             <tbody className="divide-y">
                                 {notices?.map((notice) => (
                                     <tr key={notice.id}>
-                                        <td className="py-2.5 text-muted-foreground">
-                                            {notice.date_sent
-                                                ? new Date(notice.date_sent).toLocaleDateString()
-                                                : '—'}
+                                        <td className="py-2.5 pr-4 text-muted-foreground tabular-nums">
+                                            {formatDate(notice.date_sent)}
                                         </td>
-                                        <td className="py-2.5 font-medium">
+                                        <td className="py-2.5 pr-4 font-medium">
                                             {NOTICE_CHANNEL_LABELS[notice.channel as NoticeChannel]}
                                             {notice.notes && (
                                                 <p className="text-xs text-muted-foreground font-normal mt-0.5 line-clamp-1">
@@ -198,7 +196,7 @@ export default async function ClientDetailPage({ params }: PageProps) {
                                                 </p>
                                             )}
                                         </td>
-                                        <td className="p-2.5">
+                                        <td className="py-2.5 pr-4">
                                             <Badge
                                                 className={
                                                     NOTICE_STATUS_COLOR[
@@ -213,7 +211,7 @@ export default async function ClientDetailPage({ params }: PageProps) {
                                                 }
                                             </Badge>
                                         </td>
-                                        <td className="p-2.5 text-right">
+                                        <td className="py-2.5 text-right">
                                             <Link
                                                 href={`/clients/${id}/notices/${notice.id}/edit`}
                                                 className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
@@ -244,7 +242,7 @@ export default async function ClientDetailPage({ params }: PageProps) {
                 </CardHeader>
                 <CardContent>
                     {contacts?.length === 0 ? (
-                        <p className="text-sm text-muted-foreground py-2">No contacts yet.</p>
+                        <p className="text-sm text-muted-foreground py-2">No contacts yet</p>
                     ) : (
                         <div className="divide-y">
                             {contacts?.map((contact) => (

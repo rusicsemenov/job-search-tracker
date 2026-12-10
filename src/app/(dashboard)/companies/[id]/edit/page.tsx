@@ -58,7 +58,7 @@ export default function EditCompanyPage({ params }: PageProps) {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Edit Company</CardTitle>
+                    <CardTitle>Edit company</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form action={action} className="space-y-4">
@@ -139,7 +139,7 @@ export default function EditCompanyPage({ params }: PageProps) {
                                 <SelectContent>
                                     <SelectItem value="researching">Researching</SelectItem>
                                     <SelectItem value="actively_applying">
-                                        Actively Applying
+                                        Actively applying
                                     </SelectItem>
                                     <SelectItem value="archived">Archived</SelectItem>
                                 </SelectContent>

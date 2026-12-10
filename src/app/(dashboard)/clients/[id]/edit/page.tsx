@@ -58,7 +58,7 @@ export default function EditClientPage({ params }: PageProps) {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Edit Client</CardTitle>
+                    <CardTitle>Edit client</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form action={action} className="space-y-4">

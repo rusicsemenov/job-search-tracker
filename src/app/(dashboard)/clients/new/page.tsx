@@ -33,7 +33,7 @@ export default function NewClientPage() {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Add Client</CardTitle>
+                    <CardTitle>Add client</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form action={action} className="space-y-4">

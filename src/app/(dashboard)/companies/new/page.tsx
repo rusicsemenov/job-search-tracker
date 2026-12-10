@@ -33,7 +33,7 @@ export default function NewCompanyPage() {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Add Company</CardTitle>
+                    <CardTitle>Add company</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form action={action} className="space-y-4">
@@ -97,7 +97,7 @@ export default function NewCompanyPage() {
                                 <SelectContent>
                                     <SelectItem value="researching">Researching</SelectItem>
                                     <SelectItem value="actively_applying">
-                                        Actively Applying
+                                        Actively applying
                                     </SelectItem>
                                     <SelectItem value="archived">Archived</SelectItem>
                                 </SelectContent>

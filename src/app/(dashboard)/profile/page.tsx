@@ -17,12 +17,12 @@ export default function ProfilePage() {
 
     return (
         <div className="p-8 max-w-lg">
-            <h1 className="text-2xl font-semibold mb-6">Profile</h1>
+            <h1 className="text-2xl font-medium mb-6">Profile</h1>
 
             <Card>
                 <CardHeader>
-                    <CardTitle className="text-base">Change Password</CardTitle>
-                    <CardDescription>Enter your current password to set a new one.</CardDescription>
+                    <CardTitle className="text-base">Change password</CardTitle>
+                    <CardDescription>Enter your current password to set a new one</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <form ref={formRef} action={action} className="space-y-4">
@@ -60,9 +60,7 @@ export default function ProfilePage() {
                         </div>
 
                         {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
-                        {state?.success && (
-                            <p className="text-sm text-success">Password updated successfully.</p>
-                        )}
+                        {state?.success && <p className="text-sm text-success">Password updated</p>}
 
                         <Button type="submit" disabled={pending}>
                             {pending ? 'Updating…' : 'Update password'}

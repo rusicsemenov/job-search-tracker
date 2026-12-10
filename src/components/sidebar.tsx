@@ -22,7 +22,7 @@ export function Sidebar({ userEmail }: SidebarProps) {
     return (
         <aside className="flex flex-col w-64 h-screen border-r bg-background fixed left-0 top-0">
             <div className="px-6 py-5 border-b">
-                <h1 className="text-lg font-semibold tracking-tight">Job Tracker</h1>
+                <h1 className="text-lg font-medium">Job Tracker</h1>
             </div>
 
             <nav className="flex-1 px-3 py-4 space-y-1">

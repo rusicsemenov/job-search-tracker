@@ -68,7 +68,7 @@ export interface Notice {
 
 export const COMPANY_STATUS_LABELS: Record<CompanyStatus, string> = {
     researching: 'Researching',
-    actively_applying: 'Actively Applying',
+    actively_applying: 'Actively applying',
     archived: 'Archived',
 };
 
@@ -104,7 +104,7 @@ export const CLIENT_STATUS_COLOR: Record<ClientStatus, string> = {
 export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
     interested: 'Interested',
     applied: 'Applied',
-    phone_screen: 'Phone Screen',
+    phone_screen: 'Phone screen',
     interview: 'Interview',
     offer: 'Offer',
     accepted: 'Accepted',
@@ -142,7 +142,7 @@ export const NOTICE_STATUS_LABELS: Record<NoticeStatus, string> = {
     seen: 'Seen',
     replied: 'Replied',
     interested: 'Interested',
-    not_interested: 'Not Interested',
+    not_interested: 'Not interested',
 };
 
 export const NOTICE_STATUS_COLOR: Record<NoticeStatus, string> = {
