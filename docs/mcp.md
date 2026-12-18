@@ -94,7 +94,16 @@ To remove a server: `claude mcp remove job-tracker --scope user`.
 
 Claude Desktop runs local (stdio) servers from its config file, so use `mcp-remote` as a bridge. It needs Node.js 20+.
 
-1. Open the config file. On macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`. Claude → Settings → Developer → Edit Config opens it.
+1. Open the config file. On macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`. Newer versions of the app have no Developer section in Settings, so open it from the terminal:
+
+    ```bash
+    open -a TextEdit "$HOME/Library/Application Support/Claude/claude_desktop_config.json"
+    ```
+
+    The file already holds the app's own settings. Add `mcpServers` next to them, don't replace the file.
+
+    Put `mcpServers` at the top level of the file, beside `preferences`, not inside it. The app ignores servers listed under `preferences`, and the server then fails with a 404 even when the token is right. Quit the app (⌘Q) before editing: it rewrites this file while running.
+
 2. Add the server. Keep the token in `env` so the header has no space in `args`:
 
 ```json
@@ -155,5 +164,6 @@ Every refusal is an empty `404` on purpose, so check these in order:
 4. **The service key is missing.** `SUPABASE_SERVICE_ROLE_KEY` isn't set on that deployment or in `.env.local`.
 5. **The migration hasn't run.** The `mcp_tokens` table doesn't exist yet.
 6. **The header is malformed.** It must be exactly `Authorization: Bearer <token>`.
+7. **Claude Desktop reads a different entry.** If the config file has more than one `job-tracker`, only the top-level `mcpServers` one is used.
 
 If the Profile page shows no **MCP access** card, your email isn't in `MCP_ALLOWED_EMAILS` on that deployment.
