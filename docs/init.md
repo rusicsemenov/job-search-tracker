@@ -25,6 +25,10 @@ src/
     supabase/
       client.ts                         browser Supabase client
       server.ts                         server Supabase client (cookies)
+      admin.ts                          service-role client, MCP endpoint only
+    mcp/
+      auth.ts                           MCP tokens (hash, verify) + MCP_ALLOWED_EMAILS allowlist
+      tools.ts                          MCP tools: read, add and update companies, applications, contacts, outreach
   components/
     sidebar.tsx                         nav sidebar with profile + sign-out
     sign-out-button.tsx                 client component for logout form
@@ -42,6 +46,8 @@ src/
       contacts.ts                       create / delete contact
       applications.ts                   create / update / update status / delete application
       notices.ts                        create / update / delete client outreach
+      mcp.ts                            create / revoke the MCP token
+    api/mcp/route.ts                    MCP endpoint (Streamable HTTP, bearer token, 404 when refused)
     login/page.tsx                      sign-in + create account page
     (dashboard)/
       layout.tsx                        sidebar + header (theme switch), auth guard
@@ -60,15 +66,17 @@ src/
       clients/[id]/contacts/new/        add contact form
       clients/[id]/notices/new/         log outreach form
       clients/[id]/notices/[noticeId]/edit/  edit outreach form
-      profile/page.tsx                  change password
+      profile/page.tsx                  change password, MCP access (token)
 
 supabase/
   schema.sql                            full DB schema + RLS policies
   migration_clients.sql                 clients (companies.type) + notices table
   migration_closed_status.sql           'closed' application status
+  migration_mcp_tokens.sql              mcp_tokens table (hashed MCP tokens)
 
 docs/
   init.md                               this file
+  mcp.md                                MCP setup and how to connect clients
 ```
 
 ### UI conventions
@@ -152,3 +160,12 @@ Send them the Vercel URL. Each person registers their own account. Data is fully
 - Global contacts list (across all companies)
 - Application pipeline board view
 - Delete company / contact / application buttons
+
+### MCP endpoint
+
+`/api/mcp` lets an MCP client (Claude Code, Claude Desktop, Cursor) read and update the tracker. Setup and connecting: `docs/mcp.md`.
+
+- **Access.** A request needs `Authorization: Bearer <token>`. The token is created on the Profile page and only its SHA-256 hash is stored (`mcp_tokens`). The token's user must also be listed in `MCP_ALLOWED_EMAILS`, and their email is read from Supabase Auth, not from the request. Anything else gets an empty `404`.
+- **Data.** Tools use the service-role client (`SUPABASE_SERVICE_ROLE_KEY`), so row-level security does not apply: every query filters by the token's `user_id`, and writes that name a `company_id` check that the company is the user's first.
+- **Statuses.** Tool inputs take their allowed statuses from the `*_LABELS` maps in `lib/types.ts`.
+- **No deletes.** The tools add and update only.

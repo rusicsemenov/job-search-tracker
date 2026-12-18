@@ -17,6 +17,7 @@ A personal CRM for job seekers. Track companies, contacts, job applications, and
 - **Applications** — log job applications (title, URL, date sent, status, notes)
 - **Clients** — track clients and notices (separate from job search companies)
 - **Auth** — username + password via Supabase Auth; each user sees only their own data
+- **MCP** — connect Claude to read and update the tracker; see [docs/mcp.md](docs/mcp.md)
 
 ## Getting Started
 
